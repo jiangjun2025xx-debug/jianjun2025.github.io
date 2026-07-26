@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>和我约会吗💕</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(135deg,#fad0c4 0%,#f6d3ff 100%);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  color:#333;
+  position:relative;
+  overflow-x:hidden;
+}
+/* 装饰元素 */
+.deco{
+  position:absolute;
+  color:#ff7eb9;
+  font-size:24px;
+  opacity:0.7;
+  animation:float 4s ease-in-out infinite;
+}
+.deco1{top:5%;left:5%;animation-delay:0s;}
+.deco2{top:10%;right:8%;animation-delay:0.5s;}
+.deco3{bottom:15%;left:10%;animation-delay:1s;}
+.deco4{bottom:8%;right:5%;animation-delay:1.5s;}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:24px;
+  padding:30px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 8px 32px rgba(255,126,185,0.15);
+  text-align:center;
+  position:relative;
+}
+.avatar{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#ffe0ec;
+  margin:0 auto 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:60px;
+}
+h2{
+  font-size:26px;
+  color:#ff5e99;
+  margin-bottom:20px;
+}
+p{
+  font-size:16px;
+  margin-bottom:15px;
+  line-height:1.6;
+}
+.btn-group{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:25px 0;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:14px 28px;
+  border:none;
+  border-radius:50px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:transform 0.2s ease,opacity 0.2s;
+}
+.btn:active{transform:scale(0.95);}
+.btn-pink{
+  background:linear-gradient(135deg,#ff7eb9,#ff5e99);
+  color:white;
+}
+.btn-gray{
+  background:#e0e0e0;
+  color:#666;
+  position:relative;
+}
+.form-group{
+  margin:20px 0;
+  text-align:left;
+}
+label{
+  display:block;
+  font-size:15px;
+  color:#555;
+  margin-bottom:8px;
+  font-weight:bold;
+}
+input,select{
+  width:100%;
+  padding:12px 15px;
+  border:2px solid #ffd6e8;
+  border-radius:12px;
+  font-size:16px;
+  outline:none;
+  transition:border-color 0.2s;
+}
+input:focus,select:focus{border-color:#ff7eb9;}
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.food-btn{
+  padding:12px 8px;
+  border:2px solid #ffd6e8;
+  border-radius:12px;
+  background:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.food-btn.active{
+  background:#ff7eb9;
+  color:white;
+  border-color:#ff5e99;
+}
+.page{
+  display:none;
+  animation:fadeIn 0.3s ease;
+}
+.page.active{display:block;}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.tip{
+  font-size:13px;
+  color:#999;
+  margin-top:15px;
+}
+.result-card{
+  background:#fff0f6;
+  border-radius:16px;
+  padding:20px;
+  margin:20px 0;
+  text-align:left;
+}
+.result-item{
+  margin:10px 0;
+  font-size:16px;
+}
+.result-item strong{color:#ff5e99;}
+</style>
+</head>
+<body>
+<!-- 装饰 -->
+<div class="deco deco1">💕</div>
+<div class="deco deco2">⭐</div>
+<div class="deco deco3">🌸</div>
+<div class="deco deco4">✨</div>
+
+<div class="card">
+  <!-- 页面1：告白 -->
+  <div id="page1" class="page active">
+    <div class="avatar">🐶</div>
+    <h2>可以和我一起吃顿漂亮饭吗？！</h2>
+    <div class="btn-group">
+      <button class="btn btn-pink" onclick="goPage(2)">愿意</button>
+      <button class="btn btn-gray" id="noBtn" onmouseover="moveNoBtn()">不要</button>
+    </div>
+    <p class="tip">系统检测到，对方已经紧张到开始写问页了。</p>
+  </div>
+
+  <!-- 页面2：惊喜 -->
+  <div id="page2" class="page">
+    <div class="avatar">😳</div>
+    <h2>等下，你真的点了愿意??</h2>
+    <p>我都已经准备好被你点“不要”了。</p>
+    <button class="btn btn-pink" onclick="goPage(3)">好耶好耶→</button>
+  </div>
+
+  <!-- 页面3：时间选择（含27/28禁用+周日/工作日时段） -->
+  <div id="page3" class="page">
+    <h2>所以..你什么时候有空？</h2>
+    <div class="form-group">
+      <label for="dateInput">选择日期</label>
+      <input type="date" id="dateInput" />
+    </div>
+    <div class="form-group">
+      <label for="timeInput">选择时间</label>
+      <select id="timeInput"></select>
+    </div>
+    <button class="btn btn-pink" onclick="goPage(4)">确定时间</button>
+  </div>
+
+  <!-- 页面4：餐饮选择 -->
+  <div id="page4" class="page">
+    <h2>我们吃点什么？</h2>
+    <div class="food-grid">
+      <button class="food-btn" onclick="toggleFood(this)">披萨</button>
+      <button class="food-btn" onclick="toggleFood(this)">寿司</button>
+      <button class="food-btn" onclick="toggleFood(this)">火锅</button>
+      <button class="food-btn" onclick="toggleFood(this)">烤肉</button>
+      <button class="food-btn" onclick="toggleFood(this)">早茶</button>
+      <button class="food-btn" onclick="toggleFood(this)">拉面</button>
+      <button class="food-btn" onclick="toggleFood(this)">麻辣</button>
+      <button class="food-btn" onclick="toggleFood(this)">小龙虾</button>
+      <button class="food-btn" onclick="toggleFood(this)">其他</button>
+    </div>
+    <p class="tip">可多选，选完自动确认</p>
+  </div>
+
+  <!-- 页面5：结果 -->
+  <div id="page5" class="page">
+    <div class="avatar">🥰</div>
+    <h2>真开心你没有拒绝～</h2>
+    <p>我会准时来接你！</p>
+    <div class="result-card">
+      <div class="result-item">日期：<strong id="resDate"></strong></div>
+      <div class="result-item">时间：<strong id="resTime"></strong></div>
+      <div class="result-item">餐饮：<strong id="resFood"></strong></div>
+    </div>
+    <p>带好胃口，我带好路线。</p>
+  </div>
+</div>
+
+<script>
+let selectedDate = '';
+let selectedTime = '';
+let selectedFoods = [];
+
+// 初始化日期：禁用27、28号；最小今天
+const dateInput = document.getElementById('dateInput');
+const timeInput = document.getElementById('timeInput');
+
+function initDate(){
+  const today = new Date();
+  const y = today.getFullYear();
+  const m = String(today.getMonth()+1).padStart(2,'0');
+  const d = String(today.getDate()).padStart(2,'0');
+  const minDate = `${y}-${m}-${d}`;
+  dateInput.min = minDate;
+
+  // 监听日期变化 → 动态生成时间
+  dateInput.addEventListener('change',function(){
+    selectedDate = this.value;
+    updateTimeOptions();
+  });
+
+  // 初始默认今天（如果不是27/28）
+  const todayStr = `${y}-${m}-${d}`;
+  if(!isDisabledDate(todayStr)){
+    dateInput.value = todayStr;
+    selectedDate = todayStr;
+    updateTimeOptions();
+  }
+}
+
+// 判断是否是27、28号（禁用）
+function isDisabledDate(dateStr){
+  const day = parseInt(dateStr.split('-')[2]);
+  return day===27 || day===28;
+}
+
+// 动态生成时间选项：周日12-18；周一~周五18-21
+function updateTimeOptions(){
+  timeInput.innerHTML = '';
+  if(!selectedDate)return;
+
+  const date = new Date(selectedDate+'T00:00:00');
+  const wd = date.getDay(); // 0=周日,1-5=周一~周五,6=周六
+
+  let start,end;
+  if(wd===0){
+    start=12;end=18; // 周日：12-18
+  }else if(wd>=1 && wd<=5){
+    start=18;end=21; // 工作日：18-21
+  }else{
+    start=12;end=18; // 周六：同周日
+  }
+
+  for(let h=start;h<=end;h++){
+    const opt = document.createElement('option');
+    const val = `${String(h).padStart(2,'0')}:00`;
+    opt.value = val;
+    opt.textContent = val;
+    timeInput.appendChild(opt);
+  }
+  selectedTime = timeInput.value;
+}
+
+// 页面切换
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  if(n===5)showResult();
+}
+
+// “不要”按钮随机移动
+function moveNoBtn(){
+  const btn = document.getElementById('noBtn');
+  const maxX = window.innerWidth - 120;
+  const maxY = window.innerHeight - 60;
+  const x = Math.random()*maxX;
+  const y = Math.random()*maxY;
+  btn.style.position = 'fixed';
+  btn.style.left = x+'px';
+  btn.style.top = y+'px';
+}
+
+// 餐饮多选
+function toggleFood(btn){
+  btn.classList.toggle('active');
+  const text = btn.textContent;
+  if(btn.classList.contains('active')){
+    if(!selectedFoods.includes(text))selectedFoods.push(text);
+  }else{
+    selectedFoods = selectedFoods.filter(f=>f!==text);
+  }
+  // 选完自动进结果
+  if(selectedFoods.length>0)setTimeout(()=>goPage(5),600);
+}
+
+// 显示结果
+function showResult(){
+  selectedTime = timeInput.value;
+  document.getElementById('resDate').textContent = selectedDate;
+  document.getElementById('resTime').textContent = selectedTime;
+  document.getElementById('resFood').textContent = selectedFoods.join('、');
+}
+
+// 初始化
+initDate();
+timeInput.addEventListener('change',function(){
+  selectedTime = this.value;
+});
+</script>
+</body>
+</html>
